@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111418" />
+    <meta
+      name="description"
+      content="Inspect a six-wheel motor grader and control its hydraulic cylinders, gear train and mechanical linkages in a 3D laboratory by Shreenivas Honnalli."
+    />
+    <title>GRADER X · Motor Grader Mechanical Laboratory</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-DNMrx9ZX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CieydIr4.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="./mark.svg" alt="" />
+        <h1>GRADER <em>X</em></h1>
+      </div>
+      <span class="subtitle">Interactive Motor Grader Mechanical Laboratory</span>
+      <nav aria-label="Application tools">
+        <button id="help" aria-label="Guide and keyboard shortcuts" title="Guide (H)">
+          <i data-icon="CircleHelp"></i><span>Guide</span>
+        </button>
+        <button id="settings" aria-label="Display settings" title="Display settings">
+          <i data-icon="Settings2"></i>
+        </button>
+        <div class="sep"></div>
+        <button id="fullscreen" title="Fullscreen (F)" aria-label="Fullscreen">
+          <i data-icon="Maximize"></i>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="stage" aria-label="Interactive three-dimensional grader">
+        <canvas
+          id="scene"
+          tabindex="0"
+          aria-label="3D motor grader. Drag to orbit, right-drag to pan and scroll to zoom. Select a part to inspect it."
+        ></canvas>
+        <div id="starting" role="status">Assembling grader…</div>
+        <div class="camera-wrap">
+          <button class="panel-btn" id="camera" aria-expanded="false" aria-controls="cameras">
+            <i data-icon="Box"></i><span id="viewname">Perspective</span><i data-icon="ChevronDown"></i>
+          </button>
+          <div id="cameras" class="floating" hidden></div>
+        </div>
+        <div class="zoom floating" aria-label="Camera tools">
+          <button data-zoom="0.8" title="Zoom in" aria-label="Zoom in"><i data-icon="Plus"></i></button>
+          <button data-zoom="1.25" title="Zoom out" aria-label="Zoom out"><i data-icon="Minus"></i></button>
+          <button id="home" title="Reset camera (0)" aria-label="Reset camera">
+            <i data-icon="Scan"></i>
+          </button>
+        </div>
+        <canvas id="axes" width="160" height="160" aria-hidden="true"></canvas>
+        <aside id="inspector" class="floating" hidden aria-label="Component details">
+          <div class="line">
+            <h3 id="component"></h3>
+            <button aria-label="Close details" id="hide"><i data-icon="X"></i></button>
+          </div>
+          <p id="function"></p>
+          <dl id="facts"></dl>
+          <button id="focus"><i data-icon="Focus"></i>Focus on assembly</button>
+        </aside>
+        <div id="modes" class="floating" role="group" aria-label="Visualization mode"></div>
+      </section>
+      <section id="controls" aria-label="Mechanical controls">
+        <div class="control-head">
+          <i data-icon="SlidersHorizontal"></i>
+          <h2>Controls</h2>
+          <button id="reset" title="Restore all ten slider positions (R)">
+            <i data-icon="RotateCcw"></i>Reset all
+          </button>
+        </div>
+        <div id="sections"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="credit">
+        <strong>GRADER <em>X</em></strong
+        ><span class="dot">·</span>Shreenivas Honnalli
+      </div>
+      <div class="hints">
+        <span><i data-icon="Orbit"></i>Drag to orbit</span>
+        <span><i data-icon="Move"></i>Right-drag to pan</span>
+        <span><i data-icon="Mouse"></i>Scroll to zoom</span>
+        <span><i data-icon="MousePointer2"></i>Click to inspect</span>
+      </div>
+    </footer>
+    <dialog id="guide" aria-labelledby="guide-heading">
+      <div class="line">
+        <h2 id="guide-heading">Using GRADER X</h2>
+        <button class="close" aria-label="Close guide"><i data-icon="X"></i></button>
+      </div>
+      <p>
+        Drag the model to orbit. Right-drag to pan and scroll to zoom. On touchscreens, drag with one finger
+        or pinch and pan with two.
+      </p>
+      <p>
+        Select a part to inspect its mechanism. Use the camera menu for fixed views. The focus icon beside a
+        slider isolates that assembly and frames its actuator. Choose Standard to return.
+      </p>
+      <h3>Try tilting the blade</h3>
+      <p>
+        Move the left lift to 2 and the right to 8. Watch the rods, then rotate the circle and move the side
+        shift. The blade slides along its own rails.
+      </p>
+      <p>
+        Each slider holds its position. A cylinder at 0 is retracted and at 10 is extended. Directional
+        controls are centered at 5. Use arrow keys for 0.01 steps.
+      </p>
+      <div class="shortcuts">
+        <span>Camera home <kbd>0</kbd></span
+        ><span>View modes <kbd>1–5</kbd></span
+        ><span>Reset controls <kbd>R</kbd></span
+        ><span>Fullscreen <kbd>F</kbd></span>
+      </div>
+      <p class="note">
+        This educational model uses generic dimensions. It shows linkage geometry and travel without
+        simulating loads, pressure or ground contact.
+      </p>
+    </dialog>
+    <dialog id="preferences" aria-labelledby="prefs-heading">
+      <div class="line">
+        <h2 id="prefs-heading">Display settings</h2>
+        <button class="close" aria-label="Close settings"><i data-icon="X"></i></button>
+      </div>
+      <label class="pref">Reference grid <input type="checkbox" id="grid" checked /></label>
+      <label class="pref">Orientation axes <input type="checkbox" id="showAxes" checked /></label>
+      <label class="pref"
+        >Graphics quality
+        <select id="quality">
+          <option value="high">High</option>
+          <option value="low">Performance</option>
+        </select></label
+      >
+      <p class="note">Performance mode lowers rendering resolution and disables real-time shadows.</p>
+    </dialog>
+    <div role="status" id="feedback" hidden></div>
+  </body>
+</html>

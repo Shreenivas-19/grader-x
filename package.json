@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource/barlow-condensed": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "three": "^0.180.0",
+    "lucide": "^0.468.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.1",
+    "prettier": "^3.6.2",
+    "vite": "^7.2.2"
+  },
+  "name": "grader-x",
+  "version": "1.0.0",
+  "author": "Shreenivas Honnalli",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/portable.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.mjs",
+    "format": "prettier --write src tests scripts vite.config.js index.html"
+  }
+}
